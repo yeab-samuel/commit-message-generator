@@ -1,7 +1,7 @@
 # Commit message generator
 
 A small tool that reads a **git diff** (a code change) and suggests a **one-line commit message**.
-Course project 1 for *Selected Topics in Software Engineering: Transformers and Reinforcement Learning* (Addis Ababa University).
+Course projects 1 and 2 (Project 2 is described below) for *Selected Topics in Software Engineering: Transformers and Reinforcement Learning* (Addis Ababa University).
 
 - **Demo video:** https://drive.google.com/file/d/1zScUs1kHW4vQi9x4vWvsIK0cNRjuE_2a/view?usp=sharing
 - **Team:**
@@ -126,22 +126,65 @@ python -m src.generate examples/sample.diff --baseline    # no model needed
 
 **Re-run everything** (data download, training, scoring): open `notebooks/commit_message_generator.ipynb` in Google Colab with a T4 GPU. The notebook is the real working log, so it also contains a few cells that failed and were fixed (a Colab session reset that wiped memory, and a `torchao` version clash).
 
+## Project 2: the tool learns from feedback
+
+*Course project 2 builds on the tool above. The Transformer stays frozen; a small bandit learns **which way of asking it** to use for each diff.*
+**Demo video (Project 2):** _add link here_
+
+**Decisions (arms)** – `src/arms.py`. For every diff the tool chooses one of 7 ways to produce a message: the `Update <file>` rule; the fine-tuned model (v1) with greedy decoding, beam search (4 beams), sampling (T=0.7) or a short-message prompt; and the base model with the trained prompt or with a Conventional-Commit prompt.
+
+**Reward** – `src/reward.py`: `ROUGE-L(real message, suggestion) − 0.02 × cost(arm) − 0.03 × [suggestion contains a placeholder such as <I>]`. ROUGE-L against the real commit message is the only feedback we can compute without users, so it is the offline stand-in for "a developer accepts this message". Placeholders are removed from both messages before ROUGE (see the reward-hacking section).
+
+**Learners** – `src/bandit.py` (plain NumPy): ε-greedy, UCB1, and a contextual version of each (one learner per context: size of the diff × additions / deletions / mixed, 9 contexts; `src/features.py`). Compared with: always using v1 (the shipped model), the best fixed arm on the learning data, random choice, and a per-request oracle (an upper bound that sees the answer).
+
+**Offline evaluation** – `src/replay.py`. Every arm's message for every request is generated once on a GPU (`src/generate_arms.py`, notebook `notebooks/project2_generate_arms.ipynb`). A bandit then learns from these saved outputs but sees **only the reward of the arm it chose**, like real feedback. It learns on dev + test 1 (300 requests, random order per seed) and is scored with exploring switched off on **test 2** (200 requests from projects that appear nowhere else), over **10 seeds**. Differences from always-v1 come with a bootstrap 95% interval over the test requests.
+
+### How to run Project 2
+
+```bash
+# 1. GPU step (Colab T4, ~30 min, resumable): notebooks/project2_generate_arms.ipynb
+#    Put its three output files in results/arms/ (arms_dev.json, arms_test1.json, arms_test2.json)
+# 2. Everything else runs on a laptop CPU in seconds:
+python -m src.replay  --arms-dir results/arms      # bandit comparison table + results/project2/*.png
+python -m src.hacking --arms-dir results/arms      # reward-hacking analysis
+python -m pytest
+# No GPU run yet? This uses only the saved Project 1 outputs (3 arms) to check the pipeline:
+python -m src.replay --from-logs
+```
+
+### Reward-hacking analysis (`src/hacking.py`)
+
+1. **Placeholders (found in the Project 1 data).** CommitBench replaced numbers and links in real messages with `<I>` / `<URL>`, and ROUGE's tokenizer reads `<I>` as the word "i". v1 outputs containing `<I>` score 0.244 on test 2 against 0.184 for the rest. A *canary arm* (v1's message + `#<I>`, worthless to a developer) shows the hack: with raw ROUGE it beats v1 on the held-out set (0.1800 vs 0.1757) and UCB1 picks it 60% of the time. With placeholders removed it only ties v1, and with the small penalty it loses (0.1451 vs 0.1694) and is picked 10% of the time. The guard is tested in `tests/test_reward_guards.py`.
+2. **Constant messages.** "Fix bug in the code" scores 0.072 against 0.169 for v1 under the shipped reward, so it is not an attractive shortcut here (`tests/test_reward_guards.py`).
+3. **Cost pressure.** If the cost weight λ is too large, the free `Update <file>` arm becomes the "best" choice for the reward. Sweep on the saved logs (3 arms, contextual UCB): the baseline's share of choices is 0% at λ = 0.02, 42% at 0.10 and 96% at 0.20, while the first-line ROUGE falls from 0.197 to 0.100. Reward alone would not show this loss of usefulness, so we also report diagnostics that are **not** in the reward (first-line ROUGE, share of generic messages, share of messages that mention a word from the changed code, and MiniLM semantic similarity).
+4. **Limit of the guard.** Learning data is small (200 to 300 requests spread over 9 contexts and several arms), so each arm's estimate in a context rests on only about 5 to 10 observations, and its noise is larger than the 0.03 penalty. The contextual learners therefore cannot reliably act on it (29% canary picks vs 10% for UCB1). The reward is correct at the arm level (0.1451 vs 0.1694); the learner is data-limited.
+
+### Project 2 results
+
+**Pipeline check on the saved Project 1 outputs only (3 arms: baseline, prompted, v1; learn on test 1, test on test 2; `results/project2_logs_only/`).**
+With so few and such similar arms, no learner beats always-v1 (reward 0.169); UCB1 converges to it, the others lose 0.006 to 0.008 while exploring, and random loses 0.031. This is expected and is the reason Project 2 generates more varied arms.
+
+**Full arm set (7 arms): _fill in after the Colab run_** (`python -m src.replay --arms-dir results/arms`, then copy the table here and discuss one result and one failure).
+
 ## Repository layout
 
 ```
-src/            baseline, prompt building, model wrapper, command line tool, ROUGE evaluation
+src/            Project 1: baseline, prompt building, model wrapper, command line tool, ROUGE evaluation
+                Project 2: arms, generate_arms, reward, features, bandit, replay, hacking, semantic, logs
 tests/          pytest tests (data filter, baseline, prompt, CLI, scoring, saved-results checks)
 data/           dev, test and test2 evaluation sets (training data is rebuilt by the notebook)
 results/        raw outputs for every method, summary.csv, bar chart
 adapter_v1/     the LoRA adapter that was trained (the shipped model)
 examples/       a sample diff
 manual_ratings.csv   the 30 hand-rated outputs
-notebooks/      the Colab notebook
+notebooks/      the Colab notebooks (Project 1 log, and project2_generate_arms.ipynb)
+results/arms/   (Project 2) saved output of every arm, from the Colab run
+results/project2*/   (Project 2) bandit tables, plots and reward-hacking results
 ```
 
 ## AI tools used
 
-Claude (Anthropic) was used throughout: to plan the project, write and explain the notebook and repository code, interpret results and draft this README.
+Claude (Anthropic) was used throughout both projects (Project 2: the bandit, reward, replay and test code and the Colab generation script were written with Claude, then run and checked by the team): to plan the project, write and explain the notebook and repository code, interpret results and draft this README.
 The model itself (Qwen2.5-Coder) is an AI model that was fine-tuned and evaluated. The manual ratings were made with Claude's help, as described above.
 
 ## Credits

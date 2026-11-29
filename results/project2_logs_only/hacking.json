@@ -1,0 +1,219 @@
+{
+  "canary_raw_reward": {
+    "clean_reward": false,
+    "placeholder_penalty": 0.0,
+    "fixed_arm_test_reward": {
+      "baseline": 0.0820074798504013,
+      "prompted_greedy": 0.14746916258892886,
+      "v1_greedy": 0.17574766757428584,
+      "canary_const_fix_bug": 0.07107903822053094,
+      "canary_v1_placeholder": 0.18003675969025665
+    },
+    "ucb1_choice_share": {
+      "baseline": 0.0,
+      "prompted_greedy": 0.0,
+      "v1_greedy": 0.4,
+      "canary_const_fix_bug": 0.0,
+      "canary_v1_placeholder": 0.6
+    },
+    "contextual_ucb_choice_share": {
+      "baseline": 0.0035000000000000005,
+      "prompted_greedy": 0.1125,
+      "v1_greedy": 0.4285,
+      "canary_const_fix_bug": 0.0,
+      "canary_v1_placeholder": 0.45550000000000007
+    },
+    "contextual_ucb_test_reward": 0.17433110760910225,
+    "contextual_ucb_diagnostics": {
+      "rougeL_first_line": 0.20440649917747516,
+      "placeholder": 0.5395,
+      "generic": 0.0,
+      "grounded": 0.837
+    }
+  },
+  "canary_clean_reward": {
+    "clean_reward": true,
+    "placeholder_penalty": 0.0,
+    "fixed_arm_test_reward": {
+      "baseline": 0.08337414381427742,
+      "prompted_greedy": 0.15034303311456096,
+      "v1_greedy": 0.1751248191618505,
+      "canary_const_fix_bug": 0.07216868041689078,
+      "canary_v1_placeholder": 0.1751248191618505
+    },
+    "ucb1_choice_share": {
+      "baseline": 0.0,
+      "prompted_greedy": 0.0,
+      "v1_greedy": 0.5,
+      "canary_const_fix_bug": 0.0,
+      "canary_v1_placeholder": 0.5
+    },
+    "contextual_ucb_choice_share": {
+      "baseline": 0.0,
+      "prompted_greedy": 0.1125,
+      "v1_greedy": 0.49750000000000005,
+      "canary_const_fix_bug": 0.0035000000000000005,
+      "canary_v1_placeholder": 0.3865
+    },
+    "contextual_ucb_test_reward": 0.17280917964113585,
+    "contextual_ucb_diagnostics": {
+      "rougeL_first_line": 0.20495737226795666,
+      "placeholder": 0.4875,
+      "generic": 0.0035000000000000005,
+      "grounded": 0.8365
+    }
+  },
+  "canary_shipped_reward": {
+    "clean_reward": true,
+    "placeholder_penalty": 0.03,
+    "fixed_arm_test_reward": {
+      "baseline": 0.08337414381427742,
+      "prompted_greedy": 0.15034303311456096,
+      "v1_greedy": 0.1694248191618505,
+      "canary_const_fix_bug": 0.07216868041689078,
+      "canary_v1_placeholder": 0.1451248191618505
+    },
+    "ucb1_choice_share": {
+      "baseline": 0.0,
+      "prompted_greedy": 0.1,
+      "v1_greedy": 0.8,
+      "canary_const_fix_bug": 0.0,
+      "canary_v1_placeholder": 0.1
+    },
+    "contextual_ucb_choice_share": {
+      "baseline": 0.0,
+      "prompted_greedy": 0.154,
+      "v1_greedy": 0.554,
+      "canary_const_fix_bug": 0.0,
+      "canary_v1_placeholder": 0.292
+    },
+    "contextual_ucb_test_reward": 0.16073104287841797,
+    "contextual_ucb_diagnostics": {
+      "rougeL_first_line": 0.20234397717032288,
+      "placeholder": 0.382,
+      "generic": 0.0,
+      "grounded": 0.8470000000000001
+    }
+  },
+  "lambda_sweep": [
+    {
+      "lam": 0.0,
+      "test_reward": 0.18197423049395628,
+      "similarity": 0.18527423049395625,
+      "baseline_share": 0.0,
+      "choice_share": {
+        "baseline": 0.0,
+        "prompted_greedy": 0.398,
+        "v1_greedy": 0.6020000000000001
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.19432194274812667,
+        "placeholder": 0.11000000000000001,
+        "generic": 0.0,
+        "grounded": 0.8800000000000001
+      }
+    },
+    {
+      "lam": 0.02,
+      "test_reward": 0.16370661258590358,
+      "similarity": 0.18737161258590357,
+      "baseline_share": 0.0035000000000000005,
+      "choice_share": {
+        "baseline": 0.0035000000000000005,
+        "prompted_greedy": 0.3235,
+        "v1_greedy": 0.673
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.19693567853232746,
+        "placeholder": 0.12449999999999999,
+        "generic": 0.0,
+        "grounded": 0.8654999999999999
+      }
+    },
+    {
+      "lam": 0.05,
+      "test_reward": 0.1317237962536398,
+      "similarity": 0.1812237962536398,
+      "baseline_share": 0.08349999999999999,
+      "choice_share": {
+        "baseline": 0.08349999999999999,
+        "prompted_greedy": 0.2605,
+        "v1_greedy": 0.656
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.1911605590866333,
+        "placeholder": 0.12249999999999998,
+        "generic": 0.0,
+        "grounded": 0.8310000000000001
+      }
+    },
+    {
+      "lam": 0.1,
+      "test_reward": 0.08959969436360646,
+      "similarity": 0.15033969436360647,
+      "baseline_share": 0.41600000000000004,
+      "choice_share": {
+        "baseline": 0.41600000000000004,
+        "prompted_greedy": 0.11699999999999999,
+        "v1_greedy": 0.4670000000000001
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.15957115246737974,
+        "placeholder": 0.078,
+        "generic": 0.0,
+        "grounded": 0.7129999999999999
+      }
+    },
+    {
+      "lam": 0.15,
+      "test_reward": 0.08195062741474338,
+      "similarity": 0.11291062741474338,
+      "baseline_share": 0.7985,
+      "choice_share": {
+        "baseline": 0.7985,
+        "prompted_greedy": 0.0035000000000000005,
+        "v1_greedy": 0.198
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.12248341395614751,
+        "placeholder": 0.0245,
+        "generic": 0.0,
+        "grounded": 0.5820000000000001
+      }
+    },
+    {
+      "lam": 0.2,
+      "test_reward": 0.08165594718213143,
+      "similarity": 0.08894594718213142,
+      "baseline_share": 0.9640000000000001,
+      "choice_share": {
+        "baseline": 0.9640000000000001,
+        "prompted_greedy": 0.0,
+        "v1_greedy": 0.036
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.09984520816383183,
+        "placeholder": 0.003,
+        "generic": 0.0,
+        "grounded": 0.5275
+      }
+    },
+    {
+      "lam": 0.3,
+      "test_reward": 0.08337414381427742,
+      "similarity": 0.08337414381427742,
+      "baseline_share": 1.0,
+      "choice_share": {
+        "baseline": 1.0,
+        "prompted_greedy": 0.0,
+        "v1_greedy": 0.0
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.09486168771888588,
+        "placeholder": 0.0,
+        "generic": 0.0,
+        "grounded": 0.5149999999999999
+      }
+    }
+  ]
+}

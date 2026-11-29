@@ -10,9 +10,13 @@ INSTRUCTION = (
 MAX_DIFF_CHARS = 4000
 
 
-def build_messages(diff, max_chars=MAX_DIFF_CHARS):
-    """Return the chat messages sent to the model."""
-    return [{"role": "user", "content": INSTRUCTION + diff[:max_chars]}]
+def build_messages(diff, max_chars=MAX_DIFF_CHARS, instruction=INSTRUCTION):
+    """Return the chat messages sent to the model.
+
+    `instruction` defaults to the prompt the model was trained with; Project 2
+    passes other instructions to create different "arms" for the bandit.
+    """
+    return [{"role": "user", "content": instruction + diff[:max_chars]}]
 
 
 def clean_output(text):
