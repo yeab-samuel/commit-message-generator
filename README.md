@@ -129,7 +129,7 @@ python -m src.generate examples/sample.diff --baseline    # no model needed
 ## Project 2: the tool learns from feedback
 
 *Course project 2 builds on the tool above. The Transformer stays frozen; a small bandit learns **which way of asking it** to use for each diff.*
-**Demo video (Project 2):** _add link here_
+**Demo video (Project 2):** https://drive.google.com/file/d/18UEfHv-Ys1OQhapKLCe20dTlQ6EbYH7h/view?usp=sharing
 
 **Decisions (arms)** – `src/arms.py`. For every diff the tool chooses one of 7 ways to produce a message: the `Update <file>` rule; the fine-tuned model (v1) with greedy decoding, beam search (4 beams), sampling (T=0.7) or a short-message prompt; and the base model with the trained prompt or with a Conventional-Commit prompt.
 
