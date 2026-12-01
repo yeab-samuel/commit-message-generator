@@ -3,7 +3,8 @@
 A small tool that reads a **git diff** (a code change) and suggests a **one-line commit message**.
 Course projects 1 and 2 (Project 2 is described below) for *Selected Topics in Software Engineering: Transformers and Reinforcement Learning* (Addis Ababa University).
 
-- **Demo video:** https://drive.google.com/file/d/1zScUs1kHW4vQi9x4vWvsIK0cNRjuE_2a/view?usp=sharing
+- **Demo video (Project 1):** https://drive.google.com/file/d/1zScUs1kHW4vQi9x4vWvsIK0cNRjuE_2a/view?usp=sharing
+**Project 2 (a learner that chooses how to ask the model):** see [Project 2: the tool learns from feedback](#project-2-the-tool-learns-from-feedback) further down. Its own demo video link is in that section.
 - **Team:**
 
       - Yeabsira Samuel — ATE/9305/14
