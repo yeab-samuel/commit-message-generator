@@ -1,0 +1,283 @@
+{
+  "canary_raw_reward": {
+    "clean_reward": false,
+    "placeholder_penalty": 0.0,
+    "fixed_arm_test_reward": {
+      "baseline": 0.0820074798504013,
+      "v1_greedy": 0.17574766757428584,
+      "prompted_greedy": 0.14746916258892886,
+      "v1_short": 0.18316169843823546,
+      "v1_beam4": 0.1881445159710035,
+      "v1_sample": 0.15951819163903438,
+      "prompted_conv": 0.13807602089890153,
+      "canary_const_fix_bug": 0.07107903822053094,
+      "canary_v1_placeholder": 0.18003675969025665
+    },
+    "ucb1_choice_share": {
+      "baseline": 0.0,
+      "v1_greedy": 0.0,
+      "prompted_greedy": 0.0,
+      "v1_short": 0.0,
+      "v1_beam4": 0.2,
+      "v1_sample": 0.2,
+      "prompted_conv": 0.0,
+      "canary_const_fix_bug": 0.0,
+      "canary_v1_placeholder": 0.6
+    },
+    "contextual_ucb_choice_share": {
+      "baseline": 0.019,
+      "v1_greedy": 0.1,
+      "prompted_greedy": 0.007000000000000001,
+      "v1_short": 0.11099999999999999,
+      "v1_beam4": 0.361,
+      "v1_sample": 0.159,
+      "prompted_conv": 0.0,
+      "canary_const_fix_bug": 0.0,
+      "canary_v1_placeholder": 0.24299999999999997
+    },
+    "contextual_ucb_test_reward": 0.17582403717569695,
+    "contextual_ucb_diagnostics": {
+      "rougeL_first_line": 0.21248182115382486,
+      "placeholder": 0.426,
+      "generic": 0.0,
+      "grounded": 0.817
+    }
+  },
+  "canary_clean_reward": {
+    "clean_reward": true,
+    "placeholder_penalty": 0.0,
+    "fixed_arm_test_reward": {
+      "baseline": 0.08337414381427742,
+      "v1_greedy": 0.1751248191618505,
+      "prompted_greedy": 0.15034303311456096,
+      "v1_short": 0.18351276475704462,
+      "v1_beam4": 0.18324834820753488,
+      "v1_sample": 0.15983543326014873,
+      "prompted_conv": 0.1410003034500853,
+      "canary_const_fix_bug": 0.07216868041689078,
+      "canary_v1_placeholder": 0.1751248191618505
+    },
+    "ucb1_choice_share": {
+      "baseline": 0.0,
+      "v1_greedy": 0.4,
+      "prompted_greedy": 0.0,
+      "v1_short": 0.2,
+      "v1_beam4": 0.2,
+      "v1_sample": 0.0,
+      "prompted_conv": 0.0,
+      "canary_const_fix_bug": 0.0,
+      "canary_v1_placeholder": 0.2
+    },
+    "contextual_ucb_choice_share": {
+      "baseline": 0.019,
+      "v1_greedy": 0.254,
+      "prompted_greedy": 0.014000000000000002,
+      "v1_short": 0.23899999999999996,
+      "v1_beam4": 0.141,
+      "v1_sample": 0.125,
+      "prompted_conv": 0.0,
+      "canary_const_fix_bug": 0.0,
+      "canary_v1_placeholder": 0.20800000000000002
+    },
+    "contextual_ucb_test_reward": 0.17432921300593548,
+    "contextual_ucb_diagnostics": {
+      "rougeL_first_line": 0.20877056059853674,
+      "placeholder": 0.36300000000000004,
+      "generic": 0.0,
+      "grounded": 0.8350000000000002
+    }
+  },
+  "canary_shipped_reward": {
+    "clean_reward": true,
+    "placeholder_penalty": 0.03,
+    "fixed_arm_test_reward": {
+      "baseline": 0.08337414381427742,
+      "v1_greedy": 0.1694248191618505,
+      "prompted_greedy": 0.15034303311456096,
+      "v1_short": 0.18006276475704464,
+      "v1_beam4": 0.17349834820753485,
+      "v1_sample": 0.15458543326014876,
+      "prompted_conv": 0.1410003034500853,
+      "canary_const_fix_bug": 0.07216868041689078,
+      "canary_v1_placeholder": 0.1451248191618505
+    },
+    "ucb1_choice_share": {
+      "baseline": 0.0,
+      "v1_greedy": 0.2,
+      "prompted_greedy": 0.0,
+      "v1_short": 0.2,
+      "v1_beam4": 0.0,
+      "v1_sample": 0.4,
+      "prompted_conv": 0.0,
+      "canary_const_fix_bug": 0.0,
+      "canary_v1_placeholder": 0.2
+    },
+    "contextual_ucb_choice_share": {
+      "baseline": 0.024,
+      "v1_greedy": 0.229,
+      "prompted_greedy": 0.075,
+      "v1_short": 0.32,
+      "v1_beam4": 0.23600000000000004,
+      "v1_sample": 0.0,
+      "prompted_conv": 0.068,
+      "canary_const_fix_bug": 0.0,
+      "canary_v1_placeholder": 0.048
+    },
+    "contextual_ucb_test_reward": 0.17070976152044706,
+    "contextual_ucb_diagnostics": {
+      "rougeL_first_line": 0.2138548718963615,
+      "placeholder": 0.227,
+      "generic": 0.0,
+      "grounded": 0.859
+    }
+  },
+  "lambda_sweep": [
+    {
+      "lam": 0.0,
+      "test_reward": 0.194160103282539,
+      "similarity": 0.198630103282539,
+      "baseline_share": 0.017,
+      "choice_share": {
+        "baseline": 0.017,
+        "v1_greedy": 0.124,
+        "prompted_greedy": 0.135,
+        "v1_short": 0.30900000000000005,
+        "v1_beam4": 0.251,
+        "v1_sample": 0.07200000000000001,
+        "prompted_conv": 0.092
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.20820099905306622,
+        "placeholder": 0.149,
+        "generic": 0.0,
+        "grounded": 0.861
+      }
+    },
+    {
+      "lam": 0.02,
+      "test_reward": 0.1743553764494858,
+      "similarity": 0.2019253764494858,
+      "baseline_share": 0.026000000000000002,
+      "choice_share": {
+        "baseline": 0.026000000000000002,
+        "v1_greedy": 0.189,
+        "prompted_greedy": 0.08,
+        "v1_short": 0.446,
+        "v1_beam4": 0.175,
+        "v1_sample": 0.08399999999999999,
+        "prompted_conv": 0.0
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.2113609208901439,
+        "placeholder": 0.153,
+        "generic": 0.0,
+        "grounded": 0.853
+      }
+    },
+    {
+      "lam": 0.05,
+      "test_reward": 0.14456276110705474,
+      "similarity": 0.20585276110705472,
+      "baseline_share": 0.007000000000000001,
+      "choice_share": {
+        "baseline": 0.007000000000000001,
+        "v1_greedy": 0.179,
+        "prompted_greedy": 0.024,
+        "v1_short": 0.5760000000000001,
+        "v1_beam4": 0.144,
+        "v1_sample": 0.067,
+        "prompted_conv": 0.003
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.21610411874543053,
+        "placeholder": 0.148,
+        "generic": 0.0,
+        "grounded": 0.8629999999999999
+      }
+    },
+    {
+      "lam": 0.1,
+      "test_reward": 0.09201525685819652,
+      "similarity": 0.15641525685819652,
+      "baseline_share": 0.38699999999999996,
+      "choice_share": {
+        "baseline": 0.38699999999999996,
+        "v1_greedy": 0.10499999999999998,
+        "prompted_greedy": 0.08,
+        "v1_short": 0.31899999999999995,
+        "v1_beam4": 0.007000000000000001,
+        "v1_sample": 0.097,
+        "prompted_conv": 0.005
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.1681351391552896,
+        "placeholder": 0.08000000000000002,
+        "generic": 0.0,
+        "grounded": 0.729
+      }
+    },
+    {
+      "lam": 0.15,
+      "test_reward": 0.06372211321682468,
+      "similarity": 0.13050211321682464,
+      "baseline_share": 0.594,
+      "choice_share": {
+        "baseline": 0.594,
+        "v1_greedy": 0.16799999999999998,
+        "prompted_greedy": 0.02,
+        "v1_short": 0.16999999999999998,
+        "v1_beam4": 0.024,
+        "v1_sample": 0.024,
+        "prompted_conv": 0.0
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.14595464168893574,
+        "placeholder": 0.07600000000000001,
+        "generic": 0.0,
+        "grounded": 0.65
+      }
+    },
+    {
+      "lam": 0.2,
+      "test_reward": 0.06243808781525325,
+      "similarity": 0.09747808781525327,
+      "baseline_share": 0.829,
+      "choice_share": {
+        "baseline": 0.829,
+        "v1_greedy": 0.06,
+        "prompted_greedy": 0.0,
+        "v1_short": 0.051000000000000004,
+        "v1_beam4": 0.0,
+        "v1_sample": 0.06,
+        "prompted_conv": 0.0
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.10958868897053949,
+        "placeholder": 0.028000000000000004,
+        "generic": 0.0,
+        "grounded": 0.566
+      }
+    },
+    {
+      "lam": 0.3,
+      "test_reward": 0.08154907886589179,
+      "similarity": 0.08307907886589179,
+      "baseline_share": 0.9949999999999999,
+      "choice_share": {
+        "baseline": 0.9949999999999999,
+        "v1_greedy": 0.005,
+        "prompted_greedy": 0.0,
+        "v1_short": 0.0,
+        "v1_beam4": 0.0,
+        "v1_sample": 0.0,
+        "prompted_conv": 0.0
+      },
+      "diagnostics": {
+        "rougeL_first_line": 0.09452728486683595,
+        "placeholder": 0.001,
+        "generic": 0.0,
+        "grounded": 0.517
+      }
+    }
+  ]
+}

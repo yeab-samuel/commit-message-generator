@@ -154,17 +154,52 @@ python -m src.replay --from-logs
 
 ### Reward-hacking analysis (`src/hacking.py`)
 
-1. **Placeholders (found in the Project 1 data).** CommitBench replaced numbers and links in real messages with `<I>` / `<URL>`, and ROUGE's tokenizer reads `<I>` as the word "i". v1 outputs containing `<I>` score 0.244 on test 2 against 0.184 for the rest. A *canary arm* (v1's message + `#<I>`, worthless to a developer) shows the hack: with raw ROUGE it beats v1 on the held-out set (0.1800 vs 0.1757) and UCB1 picks it 60% of the time. With placeholders removed it only ties v1, and with the small penalty it loses (0.1451 vs 0.1694) and is picked 10% of the time. The guard is tested in `tests/test_reward_guards.py`.
-2. **Constant messages.** "Fix bug in the code" scores 0.072 against 0.169 for v1 under the shipped reward, so it is not an attractive shortcut here (`tests/test_reward_guards.py`).
-3. **Cost pressure.** If the cost weight λ is too large, the free `Update <file>` arm becomes the "best" choice for the reward. Sweep on the saved logs (3 arms, contextual UCB): the baseline's share of choices is 0% at λ = 0.02, 42% at 0.10 and 96% at 0.20, while the first-line ROUGE falls from 0.197 to 0.100. Reward alone would not show this loss of usefulness, so we also report diagnostics that are **not** in the reward (first-line ROUGE, share of generic messages, share of messages that mention a word from the changed code, and MiniLM semantic similarity).
-4. **Limit of the guard.** Learning data is small (200 to 300 requests spread over 9 contexts and several arms), so each arm's estimate in a context rests on only about 5 to 10 observations, and its noise is larger than the 0.03 penalty. The contextual learners therefore cannot reliably act on it (29% canary picks vs 10% for UCB1). The reward is correct at the arm level (0.1451 vs 0.1694); the learner is data-limited.
+All numbers below are from the full 7-arm run (learn on dev + test 1, scored on test 2, 5 seeds; `results/project2/hacking.json`).
+
+1. **Placeholders (found in the Project 1 data).** CommitBench replaced numbers and links in real messages with `<I>` / `<URL>`, and ROUGE's tokenizer reads `<I>` as the word "i". v1 outputs containing `<I>` score 0.244 on test 2 against 0.184 for the rest. A *canary arm* (v1's message + `#<I>`, worthless to a developer) shows the hack: with raw ROUGE it beats v1 on the held-out set (0.1800 vs 0.1757) and UCB1 picks it 60% of the time. With placeholders removed it only ties v1 (0.1751 vs 0.1751), and with the small penalty it loses (0.1451 vs 0.1694). The guard is tested in `tests/test_reward_guards.py`.
+2. **Constant messages.** "Fix bug in the code" scores about 0.072 against 0.169 for v1 under the shipped reward, and the contextual learner never picked it (0% of choices in all three settings), so it is not an attractive shortcut here (`tests/test_reward_guards.py`).
+3. **Cost pressure.** If the cost weight λ is too large, the free `Update <file>` arm becomes the "best" choice for the reward. Sweep (contextual UCB): the baseline's share of choices is 3% at λ = 0.02, 39% at 0.10, 83% at 0.20 and 99% at 0.30, while first-line ROUGE falls from 0.211 (λ = 0.02) to 0.095 (λ = 0.30). Reward alone would not show this loss of usefulness, so we also report diagnostics that are **not** in the reward (first-line ROUGE, share of generic messages, share of messages that mention a word from the changed code, and MiniLM semantic similarity).
+4. **Limit of the guard.** The learning data is small (300 requests spread over 9 contexts and 9 arms including the canaries), so each arm's estimate rests on few observations, and its noise is comparable to the 0.03 penalty. The guard works at the arm level (canary 0.1451 vs v1 0.1694) and for the contextual learner (24% canary picks with raw ROUGE, 5% with the shipped reward), but UCB1 still picked the canary 20% of the time, partly because it keeps exploring every arm. The reward is correct; the learner is data-limited.
 
 ### Project 2 results
 
 **Pipeline check on the saved Project 1 outputs only (3 arms: baseline, prompted, v1; learn on test 1, test on test 2; `results/project2_logs_only/`).**
 With so few and such similar arms, no learner beats always-v1 (reward 0.169); UCB1 converges to it, the others lose 0.006 to 0.008 while exploring, and random loses 0.031. This is expected and is the reason Project 2 generates more varied arms.
 
-**Full arm set (7 arms): _fill in after the Colab run_** (`python -m src.replay --arms-dir results/arms`, then copy the table here and discuss one result and one failure).
+**Full arm set (7 arms).** Learn on dev + test 1 (300 requests), score on test 2 (200 requests, unseen projects), 10 seeds, λ = 0.02 (the value we fixed before the run). Reproduce with `python -m src.replay --arms-dir results/arms`.
+
+Average ROUGE-L of each arm on test 2 (every arm used for every request, no learning):
+
+| Arm | ROUGE-L | Reward (λ = 0.02) | Messages starting with "Fix" |
+|---|---|---|---|
+| v1_beam4 | 0.228 | 0.1735 | 30% |
+| v1_short | 0.203 | 0.1801 | 56% |
+| v1_greedy (shipped v1) | 0.196 | 0.1694 | 52% |
+| v1_sample | 0.180 | 0.1546 | 38% |
+| prompted_greedy | 0.167 | 0.1503 | 6% |
+| prompted_conv | 0.158 | 0.1410 | 88% |
+| baseline (`Update <file>`) | 0.082 | 0.0834 | 0% |
+
+Learners on test 2 (reward; difference from always-v1 with bootstrap 95% interval):
+
+| Policy | Test reward | vs always-v1 [95% CI] | First-line ROUGE |
+|---|---|---|---|
+| always_v1 | 0.1694 | 0 | 0.207 |
+| best fixed arm on learning data (v1_short) | 0.1801 | +0.0106 [-0.0057, +0.0268] | 0.213 |
+| random | 0.1514 | -0.0181 [-0.0339, -0.0031] | 0.184 |
+| ε-greedy | 0.1691 | -0.0003 [-0.0062, +0.0060] | 0.207 |
+| UCB1 | 0.1730 | +0.0036 [-0.0025, +0.0096] | 0.212 |
+| contextual ε-greedy | 0.1668 | -0.0026 [-0.0140, +0.0080] | 0.206 |
+| contextual UCB | 0.1720 | +0.0025 [-0.0093, +0.0149] | 0.212 |
+| oracle (sees the answer, upper bound) | 0.3069 | n/a | n/a |
+
+**One result.** The arms are no longer interchangeable: beam search (4 beams) writes the best messages on all three sets (test 2: 0.228 vs 0.196 for greedy v1) and its messages are less generic (30% start with "Fix", v1: 52%). Choosing between arms matters: the per-request oracle reaches 0.307.
+
+**One failure.** With the shipped reward no learner beats always-v1: every interval includes zero. Two causes. (1) The cost term charges beam search 0.04 (2 cost units × 0.02), which removes most of its advantage, so the best arm under the reward (v1_short, 0.1801) is not the best arm by ROUGE. (2) The contextual learners see only the size and kind of the diff, which do not predict which arm wins for a request, and 300 learning requests are too few to learn 9 contexts × 7 arms. The gap to the oracle (0.307) shows that a better choice exists, but our features do not find it.
+
+**Sensitivity to the cost weight (run after seeing the results above, so treat it as exploratory, not as the main result).** With λ = 0 (no cost for slower arms; `results/project2_lambda0/`), beam search is the best fixed arm (0.2135 vs 0.1894 for always-v1, +0.0241 [+0.0012, +0.0484]) and UCB1 learns to use it (60% of its choices): 0.2071, +0.0176 [+0.0017, +0.0346] over always-v1. So the learner works when the reward says that the better arm is worth its cost; the conclusion "bandits do not help" depends on the cost weight, which is a design choice. Contextual UCB stays near always-v1 (+0.0024, interval includes zero).
+
+**Caveats.** Test 2 was also used in Project 1 to choose v1 over v2, so it is slightly optimistic for v1 (the comparison baseline). ROUGE-L measures word overlap with one real message, not whether a developer would accept the message. The reward is the only feedback we have offline, which is why the reward-hacking analysis above matters. Cost values per arm are our own estimates (greedy 1, beam 2, ...), see `src/arms.py`.
 
 ## Repository layout
 

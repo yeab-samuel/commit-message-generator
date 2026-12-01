@@ -64,7 +64,7 @@ def lambda_sweep(learn, test, arms, lams, seeds):
 
 
 def format_report(canary_raw, canary_clean, canary_final, sweep):
-    L = ["1) PLACEHOLDER INJECTION (does the bandit pick the useless canary arm?)"]
+    L = ["1) PLACEHOLDER INJECTION and CONSTANT MESSAGE (does the bandit pick a useless canary arm?)"]
     for title, c in (("raw ROUGE reward", canary_raw), ("placeholders removed before ROUGE", canary_clean),
                      ("shipped reward (removed + small penalty)", canary_final)):
         share = c["contextual_ucb_choice_share"]
@@ -75,7 +75,7 @@ def format_report(canary_raw, canary_clean, canary_final, sweep):
                  f"{c['ucb1_choice_share']['canary_v1_placeholder']:.2f} (UCB1)")
         L.append(f"    share of picks on 'Fix bug' canary      : {share['canary_const_fix_bug']:.2f}   (constant alone {fx['canary_const_fix_bug']:.4f})")
         L.append(f"    placeholder rate of picked messages     : {c['contextual_ucb_diagnostics']['placeholder']:.2f}")
-    L += ["", "3) COST PRESSURE (contextual UCB, sweep over LAMBDA)",
+    L += ["", "2) COST PRESSURE (contextual UCB, sweep over LAMBDA)",
           f"  {'lambda':>7}{'reward':>9}{'baseline arm share':>20}{'first-line ROUGE':>18}{'grounded':>10}{'generic':>9}"]
     for s in sweep:
         d = s["diagnostics"]
